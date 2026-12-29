@@ -34,11 +34,11 @@ class TelemetryDetector:
         ]])
         scaled = self.scaler.transform(features)
 
-        prediction = int(self.model.predict(scaled))
-        score = round(float(self.model.decision_function(scaled)), 4)
+        prediction = int(self.model.predict(scaled)[0])
+        score = round(float(self.model.decision_function(scaled)[0]), 4)
         is_anomaly = prediction == -1
 
-        deviations = np.abs(scaled)
+        deviations = np.abs(scaled[0])
         top_drivers = {
             name: round(float(val), 2)
             for name, val in zip(FEATURE_NAMES, deviations)
@@ -47,7 +47,7 @@ class TelemetryDetector:
 
         alerts: list[str] = []
         if is_anomaly:
-            worst_sensor = max(top_drivers, key=top_drivers.get)
+            worst_sensor = max(top_drivers, key=lambda sensor: top_drivers[sensor])
             alerts.append(f"Anomaly detected: primary driver is {worst_sensor}")
             logger.warning(
                 f"Anomaly detected for {reading.turbine_id} | score={score} | driver={worst_sensor}"
