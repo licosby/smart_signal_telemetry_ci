@@ -3,7 +3,7 @@ import numpy as np
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
-from src.backend.schemas import AnomalyResponse, SensorReading
+from .schemas import AnomalyResponse, SensorReading
 
 logger = logging.getLogger(__name__)
 
