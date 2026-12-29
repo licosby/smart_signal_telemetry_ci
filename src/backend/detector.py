@@ -50,7 +50,7 @@ class TelemetryDetector:
             worst_sensor = max(top_drivers, key=top_drivers.get)
             alerts.append(f"Anomaly detected: primary driver is {worst_sensor}")
             logger.warning(
-                f"Anomaly of {reading.turbine_id} | score={score} | driver ={worst_sensor}"
+                f"Anomaly detected for {reading.turbine_id} | score={score} | driver={worst_sensor}"
             )
         else:
             logger.info(f"Normal reading on {reading.turbine_id} | score={score}")
